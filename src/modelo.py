@@ -257,7 +257,7 @@ def modelo_el_grado_se_escucha():
         sumar(audio, senal, inicio)
         series.append({"xs": np.linspace(0, 1, 1000), "ys": normaliza(y),
                        "etiqueta": f"grado {grado} · {extremos} giros",
-                       "desde": inicio, "hasta": inicio + 5.2, "barrido": True})
+                       "desde": inicio, "hasta": inicio + 5.2 if grado < 7 else 45, "barrido": True})
     base_ritmica(audio, 100, 3, 42, 0.20)
     return armar(
         "el-grado-se-escucha", "El grado se escucha",
